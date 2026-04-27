@@ -65,7 +65,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative lg:ml-auto w-full max-w-[600px]"
+            className="relative mx-auto lg:mx-0 lg:ml-auto w-full max-w-[600px]"
           >
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/20 aspect-[4/3] bg-slate-200">
                <img 
