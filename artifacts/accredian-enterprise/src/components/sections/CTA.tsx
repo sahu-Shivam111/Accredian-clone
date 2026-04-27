@@ -8,7 +8,7 @@ export function CTA() {
 
   return (
     <section className="py-24 bg-primary relative overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+      <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>\")" }}></div>
       <div className="absolute top-[-50%] right-[-10%] w-[800px] h-[800px] bg-blue-400/30 rounded-full blur-[100px] mix-blend-screen pointer-events-none"></div>
       
       <Container className="relative z-10 text-center">
