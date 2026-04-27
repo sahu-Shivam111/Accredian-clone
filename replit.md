@@ -4,6 +4,8 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+The active project is **Accredian Enterprise** — a recreation of https://enterprise.accredian.com/ as a single-page React + Vite landing site backed by an Express + Postgres API. The frontend lives in `artifacts/accredian-enterprise/` and consumes typed hooks from `@workspace/api-client-react` (generated from `lib/api-spec/openapi.yaml`). The backend lives in `artifacts/api-server/` and exposes endpoints for stats, programs, testimonials, and lead capture — all persisted to Postgres via Drizzle (`lib/db`).
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces

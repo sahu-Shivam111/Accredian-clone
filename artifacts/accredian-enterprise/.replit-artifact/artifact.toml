@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Accredian Enterprise"
+version = "1.0.0"
+id = "artifacts/accredian-enterprise"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24119
+
+[services.development]
+run = "pnpm --filter @workspace/accredian-enterprise run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/accredian-enterprise", "run", "build" ]
+publicDir = "artifacts/accredian-enterprise/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24119"
+BASE_PATH = "/"

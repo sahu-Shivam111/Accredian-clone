@@ -6,4 +6,13 @@
  * OpenAPI spec version: 0.1.0
  */
 
+export * from "./createLeadInput";
+export * from "./createLeadInputInterest";
+export * from "./createLeadInputTeamSize";
 export * from "./healthStatus";
+export * from "./lead";
+export * from "./program";
+export * from "./programFormat";
+export * from "./programLevel";
+export * from "./statsSummary";
+export * from "./testimonial";

@@ -8,3 +8,109 @@
 export interface HealthStatus {
   status: string;
 }
+
+export type CreateLeadInputTeamSize =
+  (typeof CreateLeadInputTeamSize)[keyof typeof CreateLeadInputTeamSize];
+
+export const CreateLeadInputTeamSize = {
+  "1-50": "1-50",
+  "51-200": "51-200",
+  "201-500": "201-500",
+  "501-1000": "501-1000",
+  "1000+": "1000+",
+} as const;
+
+export type CreateLeadInputInterest =
+  (typeof CreateLeadInputInterest)[keyof typeof CreateLeadInputInterest];
+
+export const CreateLeadInputInterest = {
+  "Data_&_AI": "Data & AI",
+  Product_Management: "Product Management",
+  Leadership: "Leadership",
+  Digital_Transformation: "Digital Transformation",
+  Custom_Program: "Custom Program",
+} as const;
+
+export interface CreateLeadInput {
+  /**
+   * @minLength 2
+   * @maxLength 120
+   */
+  fullName: string;
+  workEmail: string;
+  /**
+   * @minLength 1
+   * @maxLength 160
+   */
+  company: string;
+  /**
+   * @minLength 5
+   * @maxLength 32
+   */
+  phone: string;
+  teamSize: CreateLeadInputTeamSize;
+  interest: CreateLeadInputInterest;
+  /** @maxLength 1000 */
+  message?: string;
+}
+
+export interface Lead {
+  id: number;
+  fullName: string;
+  workEmail: string;
+  company: string;
+  phone: string;
+  teamSize: string;
+  interest: string;
+  message?: string | null;
+  createdAt: string;
+}
+
+export type ProgramFormat = (typeof ProgramFormat)[keyof typeof ProgramFormat];
+
+export const ProgramFormat = {
+  Online: "Online",
+  Hybrid: "Hybrid",
+  "On-site": "On-site",
+} as const;
+
+export type ProgramLevel = (typeof ProgramLevel)[keyof typeof ProgramLevel];
+
+export const ProgramLevel = {
+  Foundational: "Foundational",
+  Intermediate: "Intermediate",
+  Advanced: "Advanced",
+  Executive: "Executive",
+} as const;
+
+export interface Program {
+  id: number;
+  title: string;
+  category: string;
+  description: string;
+  durationWeeks: number;
+  format: ProgramFormat;
+  level: ProgramLevel;
+  outcomes: string[];
+}
+
+export interface Testimonial {
+  id: number;
+  quote: string;
+  authorName: string;
+  authorTitle: string;
+  company: string;
+  /**
+   * @minimum 1
+   * @maximum 5
+   */
+  rating: number;
+}
+
+export interface StatsSummary {
+  learnersTrained: number;
+  enterpriseClients: number;
+  programsDelivered: number;
+  satisfactionScore: number;
+  countriesServed: number;
+}

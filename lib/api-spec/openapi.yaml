@@ -10,6 +10,14 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: leads
+    description: Enterprise lead capture
+  - name: programs
+    description: Enterprise programs catalog
+  - name: testimonials
+    description: Client testimonials
+  - name: stats
+    description: Aggregate stats and metrics
 paths:
   /healthz:
     get:
@@ -24,6 +32,79 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /leads:
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Submit an enterprise lead
+      description: Capture an enterprise enquiry from the website
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateLeadInput"
+      responses:
+        "201":
+          description: Lead captured
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List recently captured leads
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+  /programs:
+    get:
+      operationId: listPrograms
+      tags: [programs]
+      summary: List enterprise upskilling programs
+      responses:
+        "200":
+          description: List of programs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Program"
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [testimonials]
+      summary: List client testimonials
+      responses:
+        "200":
+          description: List of testimonials
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+  /stats/summary:
+    get:
+      operationId: getStatsSummary
+      tags: [stats]
+      summary: Aggregate stats for the landing page
+      description: Returns headline numbers — learners trained, enterprise clients, programs delivered, satisfaction.
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +114,144 @@ components:
           type: string
       required:
         - status
-
+    CreateLeadInput:
+      type: object
+      properties:
+        fullName:
+          type: string
+          minLength: 2
+          maxLength: 120
+        workEmail:
+          type: string
+          format: email
+        company:
+          type: string
+          minLength: 1
+          maxLength: 160
+        phone:
+          type: string
+          minLength: 5
+          maxLength: 32
+        teamSize:
+          type: string
+          enum: ["1-50", "51-200", "201-500", "501-1000", "1000+"]
+        interest:
+          type: string
+          enum: ["Data & AI", "Product Management", "Leadership", "Digital Transformation", "Custom Program"]
+        message:
+          type: string
+          maxLength: 1000
+      required:
+        - fullName
+        - workEmail
+        - company
+        - phone
+        - teamSize
+        - interest
+    Lead:
+      type: object
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        workEmail:
+          type: string
+        company:
+          type: string
+        phone:
+          type: string
+        teamSize:
+          type: string
+        interest:
+          type: string
+        message:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - fullName
+        - workEmail
+        - company
+        - phone
+        - teamSize
+        - interest
+        - createdAt
+    Program:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        category:
+          type: string
+        description:
+          type: string
+        durationWeeks:
+          type: integer
+        format:
+          type: string
+          enum: ["Online", "Hybrid", "On-site"]
+        level:
+          type: string
+          enum: ["Foundational", "Intermediate", "Advanced", "Executive"]
+        outcomes:
+          type: array
+          items:
+            type: string
+      required:
+        - id
+        - title
+        - category
+        - description
+        - durationWeeks
+        - format
+        - level
+        - outcomes
+    Testimonial:
+      type: object
+      properties:
+        id:
+          type: integer
+        quote:
+          type: string
+        authorName:
+          type: string
+        authorTitle:
+          type: string
+        company:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+        - id
+        - quote
+        - authorName
+        - authorTitle
+        - company
+        - rating
+    StatsSummary:
+      type: object
+      properties:
+        learnersTrained:
+          type: integer
+        enterpriseClients:
+          type: integer
+        programsDelivered:
+          type: integer
+        satisfactionScore:
+          type: number
+        countriesServed:
+          type: integer
+      required:
+        - learnersTrained
+        - enterpriseClients
+        - programsDelivered
+        - satisfactionScore
+        - countriesServed

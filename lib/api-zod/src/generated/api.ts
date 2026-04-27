@@ -14,3 +14,94 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Capture an enterprise enquiry from the website
+ * @summary Submit an enterprise lead
+ */
+export const createLeadBodyFullNameMin = 2;
+export const createLeadBodyFullNameMax = 120;
+
+export const createLeadBodyCompanyMax = 160;
+
+export const createLeadBodyPhoneMin = 5;
+export const createLeadBodyPhoneMax = 32;
+
+export const createLeadBodyMessageMax = 1000;
+
+export const CreateLeadBody = zod.object({
+  fullName: zod
+    .string()
+    .min(createLeadBodyFullNameMin)
+    .max(createLeadBodyFullNameMax),
+  workEmail: zod.string().email(),
+  company: zod.string().min(1).max(createLeadBodyCompanyMax),
+  phone: zod.string().min(createLeadBodyPhoneMin).max(createLeadBodyPhoneMax),
+  teamSize: zod.enum(["1-50", "51-200", "201-500", "501-1000", "1000+"]),
+  interest: zod.enum([
+    "Data & AI",
+    "Product Management",
+    "Leadership",
+    "Digital Transformation",
+    "Custom Program",
+  ]),
+  message: zod.string().max(createLeadBodyMessageMax).optional(),
+});
+
+/**
+ * @summary List recently captured leads
+ */
+export const ListLeadsResponseItem = zod.object({
+  id: zod.number(),
+  fullName: zod.string(),
+  workEmail: zod.string(),
+  company: zod.string(),
+  phone: zod.string(),
+  teamSize: zod.string(),
+  interest: zod.string(),
+  message: zod.string().nullish(),
+  createdAt: zod.coerce.date(),
+});
+export const ListLeadsResponse = zod.array(ListLeadsResponseItem);
+
+/**
+ * @summary List enterprise upskilling programs
+ */
+export const ListProgramsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  category: zod.string(),
+  description: zod.string(),
+  durationWeeks: zod.number(),
+  format: zod.enum(["Online", "Hybrid", "On-site"]),
+  level: zod.enum(["Foundational", "Intermediate", "Advanced", "Executive"]),
+  outcomes: zod.array(zod.string()),
+});
+export const ListProgramsResponse = zod.array(ListProgramsResponseItem);
+
+/**
+ * @summary List client testimonials
+ */
+export const listTestimonialsResponseRatingMax = 5;
+
+export const ListTestimonialsResponseItem = zod.object({
+  id: zod.number(),
+  quote: zod.string(),
+  authorName: zod.string(),
+  authorTitle: zod.string(),
+  company: zod.string(),
+  rating: zod.number().min(1).max(listTestimonialsResponseRatingMax),
+});
+export const ListTestimonialsResponse = zod.array(ListTestimonialsResponseItem);
+
+/**
+ * Returns headline numbers — learners trained, enterprise clients, programs delivered, satisfaction.
+ * @summary Aggregate stats for the landing page
+ */
+export const GetStatsSummaryResponse = zod.object({
+  learnersTrained: zod.number(),
+  enterpriseClients: zod.number(),
+  programsDelivered: zod.number(),
+  satisfactionScore: zod.number(),
+  countriesServed: zod.number(),
+});
