@@ -89,15 +89,15 @@ export function LeadForm() {
   return (
     <Section id="contact" className="bg-white">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-24 items-start">
           <div className="max-w-xl">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold tracking-wide uppercase mb-6">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold tracking-wide uppercase mb-4 sm:mb-6">
               Get in touch
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-slate-900 mb-4 sm:mb-6">
               Ready to upskill your enterprise?
             </h2>
-            <p className="text-lg text-slate-600 mb-10">
+            <p className="text-base sm:text-lg text-slate-600 mb-8 sm:mb-10">
               Speak with our learning advisors to understand how Accredian can help you build future-ready capabilities across your organization.
             </p>
             
@@ -123,7 +123,7 @@ export function LeadForm() {
             </div>
           </div>
 
-          <div className="bg-slate-50 p-8 md:p-10 rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
+          <div className="bg-slate-50 p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/50">
             {isSuccess ? (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}

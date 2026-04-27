@@ -162,8 +162,14 @@
   * {
     @apply border-border;
   }
+  html, body {
+    @apply overflow-x-hidden;
+  }
   body {
     @apply font-sans antialiased bg-background text-foreground selection:bg-primary/20 selection:text-primary;
+  }
+  img, svg, video {
+    @apply max-w-full h-auto;
   }
 }
 

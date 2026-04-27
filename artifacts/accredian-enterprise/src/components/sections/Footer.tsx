@@ -3,9 +3,9 @@ import { Link } from "wouter";
 
 export function Footer() {
   return (
-    <footer className="bg-slate-950 pt-20 pb-10 border-t border-slate-800">
+    <footer className="bg-slate-950 pt-14 pb-8 sm:pt-20 sm:pb-10 border-t border-slate-800">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 sm:gap-12 lg:gap-8 mb-12 sm:mb-16">
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
               <img
@@ -49,11 +49,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-slate-500 text-sm">
+        <div className="pt-6 sm:pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+          <p className="text-slate-500 text-xs sm:text-sm">
             © {new Date().getFullYear()} Accredian. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             {/* Social icons placeholders */}
             <a href="#" className="text-slate-500 hover:text-white transition-colors">LinkedIn</a>
             <a href="#" className="text-slate-500 hover:text-white transition-colors">Twitter</a>

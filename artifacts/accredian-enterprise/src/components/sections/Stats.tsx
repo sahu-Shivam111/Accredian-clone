@@ -49,10 +49,10 @@ export function Stats() {
           badge="Global Impact"
         />
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 lg:gap-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 lg:gap-8">
           {isLoading
             ? Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="flex flex-col items-center p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <div key={i} className="flex flex-col items-center p-5 sm:p-6 bg-white rounded-2xl shadow-sm border border-slate-100">
                   <Skeleton className="h-10 w-10 rounded-full mb-4" />
                   <Skeleton className="h-8 w-20 mb-2" />
                   <Skeleton className="h-4 w-24" />
@@ -65,12 +65,12 @@ export function Stats() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="flex flex-col items-center text-center p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-primary/20 transition-all group"
+                  className="flex flex-col items-center text-center p-5 sm:p-6 bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-primary/20 transition-all group"
                 >
-                  <div className="h-12 w-12 rounded-full bg-primary/10 flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
-                    <stat.icon className="h-6 w-6" />
+                  <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-primary/10 flex items-center justify-center mb-3 sm:mb-4 text-primary group-hover:scale-110 transition-transform">
+                    <stat.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
-                  <div className="text-3xl font-bold text-slate-900 mb-1">
+                  <div className="text-2xl sm:text-3xl font-bold text-slate-900 mb-1">
                     {stat.value}
                     {stat.label !== "Satisfaction Score" && "+"}
                   </div>

@@ -43,7 +43,7 @@ export function WhyChooseUs() {
           className="[&>h2]:text-white [&>p]:text-slate-400 [&>span]:bg-white/10 [&>span]:text-blue-400"
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-2">
           {FEATURES.map((feature, i) => (
             <motion.div
               key={i}
@@ -51,15 +51,15 @@ export function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              className="bg-white/5 border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-colors backdrop-blur-sm"
+              className="bg-white/5 border border-white/10 rounded-2xl p-6 sm:p-8 hover:bg-white/10 transition-colors backdrop-blur-sm"
             >
-              <div className="h-12 w-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-6 text-blue-400">
-                <feature.icon className="h-6 w-6" />
+              <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4 sm:mb-6 text-blue-400">
+                <feature.icon className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">
+              <h3 className="text-lg sm:text-xl font-bold text-white mb-2 sm:mb-3">
                 {feature.title}
               </h3>
-              <p className="text-slate-400 leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
                 {feature.description}
               </p>
             </motion.div>

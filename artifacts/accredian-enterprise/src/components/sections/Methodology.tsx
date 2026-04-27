@@ -30,7 +30,7 @@ export function Methodology() {
   return (
     <Section id="methodology" className="bg-white overflow-hidden">
       <Container>
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 items-center">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -44,7 +44,7 @@ export function Methodology() {
               badge="How it works"
             />
 
-            <div className="space-y-8 mt-12">
+            <div className="space-y-6 sm:space-y-8 mt-10 sm:mt-12">
               {STEPS.map((step, i) => (
                 <div key={i} className="flex gap-6 relative group">
                   {/* Connecting Line */}
@@ -70,7 +70,7 @@ export function Methodology() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative lg:h-[700px] rounded-3xl overflow-hidden shadow-2xl"
+            className="relative h-[420px] sm:h-[520px] lg:h-[700px] rounded-3xl overflow-hidden shadow-2xl"
           >
             <img 
               src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=2070&auto=format&fit=crop" 
@@ -79,8 +79,8 @@ export function Methodology() {
             />
             <div className="absolute inset-0 bg-gradient-to-tr from-primary/80 to-transparent mix-blend-multiply"></div>
             
-            <div className="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl text-white">
-              <p className="text-lg font-medium italic mb-4">"The capstone projects alone generated enough value to pay for the entire training program twice over."</p>
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-8 sm:left-8 sm:right-8 bg-white/10 backdrop-blur-md border border-white/20 p-5 sm:p-6 rounded-2xl text-white">
+              <p className="text-base sm:text-lg font-medium italic mb-4">"The capstone projects alone generated enough value to pay for the entire training program twice over."</p>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-slate-300">
                   <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="avatar" className="w-full h-full" />

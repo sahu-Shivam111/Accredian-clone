@@ -9,7 +9,7 @@ export function Hero() {
   };
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden bg-slate-50">
+    <section className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-48 md:pb-32 overflow-hidden bg-slate-50">
       {/* Background Elements */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
         <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-[100px] mix-blend-multiply" />
@@ -18,7 +18,7 @@ export function Hero() {
       </div>
 
       <Container className="relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 sm:gap-12 lg:gap-8 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -30,11 +30,11 @@ export function Hero() {
               <span className="text-xs font-medium text-slate-600 uppercase tracking-wide">Enterprise Learning Partner</span>
             </div>
             
-            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1]">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-slate-900 tracking-tight leading-[1.15]">
               Transform your workforce for the <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-600">AI-first future</span>
             </h1>
             
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl">
               Equip your teams with cutting-edge skills in Data Science, AI, Product Management, and Leadership. Co-developed with industry leaders and top-tier faculty.
             </p>
 
@@ -49,7 +49,7 @@ export function Hero() {
               </Button>
             </div>
             
-            <div className="pt-8 flex items-center gap-4 text-sm text-slate-500 font-medium">
+            <div className="pt-6 sm:pt-8 flex flex-wrap items-center gap-3 sm:gap-4 text-sm text-slate-500 font-medium">
               <div className="flex -space-x-2">
                 {[1, 2, 3, 4].map((i) => (
                   <div key={i} className="w-8 h-8 rounded-full border-2 border-white bg-slate-200 flex items-center justify-center overflow-hidden">
@@ -80,14 +80,14 @@ export function Hero() {
             <motion.div 
               animate={{ y: [0, -10, 0] }}
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-4"
+              className="absolute bottom-3 left-3 sm:-bottom-6 sm:-left-6 bg-white p-3 sm:p-4 rounded-xl shadow-lg border border-slate-100 flex items-center gap-3 sm:gap-4 max-w-[calc(100%-1.5rem)]"
             >
-              <div className="h-12 w-12 rounded-full bg-green-100 flex items-center justify-center">
-                <span className="text-green-600 font-bold text-lg">98%</span>
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
+                <span className="text-green-600 font-bold text-base sm:text-lg">98%</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-sm font-bold text-slate-900">Completion Rate</p>
-                <p className="text-xs text-slate-500">Across all enterprise cohorts</p>
+                <p className="text-xs text-slate-500 truncate">Across all enterprise cohorts</p>
               </div>
             </motion.div>
           </motion.div>

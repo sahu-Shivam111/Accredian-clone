@@ -21,7 +21,7 @@ export function Programs() {
           badge="Our Programs"
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {isLoading ? (
             Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="rounded-2xl border border-slate-200 p-6 flex flex-col h-full">
@@ -44,22 +44,22 @@ export function Programs() {
                 transition={{ delay: i * 0.1 }}
                 className="group flex flex-col h-full bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-xl hover:border-primary/30 transition-all duration-300"
               >
-                <div className="p-6 md:p-8 flex flex-col h-full relative">
+                <div className="p-5 sm:p-6 md:p-8 flex flex-col h-full relative">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full -z-10 group-hover:scale-110 transition-transform duration-500"></div>
                   
-                  <Badge variant="secondary" className="w-fit mb-6 bg-slate-100 text-slate-700 hover:bg-slate-200 border-none px-3 py-1">
+                  <Badge variant="secondary" className="w-fit mb-4 sm:mb-6 bg-slate-100 text-slate-700 hover:bg-slate-200 border-none px-3 py-1">
                     {program.category}
                   </Badge>
                   
-                  <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-3 leading-tight group-hover:text-primary transition-colors">
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 mb-3 leading-tight group-hover:text-primary transition-colors">
                     {program.title}
                   </h3>
                   
-                  <p className="text-slate-600 mb-8 line-clamp-3">
+                  <p className="text-sm sm:text-base text-slate-600 mb-6 sm:mb-8 line-clamp-3">
                     {program.description}
                   </p>
 
-                  <div className="mt-auto space-y-6">
+                  <div className="mt-auto space-y-4 sm:space-y-6">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="flex items-center gap-2 text-sm text-slate-600">
                         <Clock className="w-4 h-4 text-primary/70" />

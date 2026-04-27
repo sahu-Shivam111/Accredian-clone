@@ -11,18 +11,18 @@ const LOGOS = [
 
 export function LogoCloud() {
   return (
-    <div className="py-12 border-b border-slate-100 bg-white">
+    <div className="py-10 sm:py-12 border-b border-slate-100 bg-white">
       <Container>
-        <p className="text-center text-sm font-semibold text-slate-500 uppercase tracking-widest mb-8">
+        <p className="text-center text-xs sm:text-sm font-semibold text-slate-500 uppercase tracking-widest mb-6 sm:mb-8">
           Trusted by leading enterprises globally
         </p>
-        <div className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+        <div className="flex flex-wrap justify-center items-center gap-6 sm:gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
           {LOGOS.map((logo) => (
             <img
               key={logo.name}
               src={logo.url}
               alt={`${logo.name} logo`}
-              className="h-6 md:h-8 object-contain"
+              className="h-5 sm:h-6 md:h-8 object-contain"
             />
           ))}
         </div>

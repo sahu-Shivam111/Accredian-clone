@@ -19,7 +19,7 @@ export function SectionHeading({
   return (
     <div
       className={cn(
-        "flex flex-col gap-4 mb-16",
+        "flex flex-col gap-3 sm:gap-4 mb-10 sm:mb-12 md:mb-16",
         align === "center" && "items-center text-center",
         align === "left" && "items-start text-left",
         align === "right" && "items-end text-right",
@@ -32,11 +32,11 @@ export function SectionHeading({
           {badge}
         </span>
       )}
-      <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-foreground max-w-3xl">
+      <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight text-foreground max-w-3xl">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
+        <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-2xl">
           {subtitle}
         </p>
       )}
